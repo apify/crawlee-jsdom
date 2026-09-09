@@ -15,17 +15,17 @@ importers:
         specifier: ^3.0.1
         version: 3.0.1
       '@crawlee/http':
-        specifier: ^4.0.0-rc.0
-        version: 4.0.0-rc.0
+        specifier: 4.0.0-beta.169
+        version: 4.0.0-beta.169
       '@crawlee/http-client':
-        specifier: ^4.0.0-rc.0
-        version: 4.0.0-rc.0
+        specifier: 4.0.0-beta.169
+        version: 4.0.0-beta.169
       '@crawlee/types':
-        specifier: ^4.0.0-rc.0
-        version: 4.0.0-rc.0
+        specifier: 4.0.0-beta.169
+        version: 4.0.0-beta.169
       '@crawlee/utils':
-        specifier: ^4.0.0-rc.0
-        version: 4.0.0-rc.0
+        specifier: 4.0.0-beta.169
+        version: 4.0.0-beta.169
       '@types/jsdom':
         specifier: ^21.1.7
         version: 21.1.7
@@ -57,18 +57,13 @@ importers:
 
 packages:
 
-  '@apify/consts@2.58.1':
-    resolution: {integrity: sha512-pKnoPincN2eqiSANmX2u19FihJATX3f1ucMhxss7t2epUmB/UhSjGM7G4immjC7Q/CXrNmbETBbOGmR0/EH4/Q==}
-
   '@apify/consts@3.0.1':
     resolution: {integrity: sha512-ZPmfdb4qt143R+6/jFYVCQDoHGInl24Ntz8ltEAMW7tFHSdiXnQoZtDgydZYT06vw6gOtPa/jEXgSneq8FM+uA==}
     engines: {node: '>=22'}
 
-  '@apify/datastructures@2.0.6':
-    resolution: {integrity: sha512-hI/Q5cCjXXI/g4OPwX+/xuk+JsOtXRhKNXl2wnq/nKmdrji3nYCc9vGsAEc1iXVbs16xQMZy5uRhoY3XTABovA==}
-
-  '@apify/log@2.5.54':
-    resolution: {integrity: sha512-EZRHrKCWnet0+6WaTx14Mpjxrn/PRudmRk6/N1dCTz+jtHN+Pbdvw5FFtIrCUngPhm4+bdI+kKVYUBmvTwrjvg==}
+  '@apify/datastructures@3.0.1':
+    resolution: {integrity: sha512-ZrKNzcysQZZjvcSRrykzfnUxfw+RIH5hZ40qnI1+yK9eOX1hYedfC3WPa9e1N/LQk7bcSeADi8OlNjLMH6ElFA==}
+    engines: {node: '>=22'}
 
   '@apify/log@3.0.1':
     resolution: {integrity: sha512-lZbSxqW78S5TqEtDrE9o71MtqUnpQJ96FYaEMk2RtiAPH+/ZEAf76DUaFKP5my9KxozohyQLmmg1isbySXXu0A==}
@@ -79,9 +74,6 @@ packages:
     engines: {node: '>= 0.10'}
     hasBin: true
 
-  '@apify/timeout@0.4.14':
-    resolution: {integrity: sha512-Wn3Y49JfbwwlNSzOlQ9PIux3DeMKHhkQSEppaoPGxoZFq1YZQWx+Td9BCWNXyYmM2K+WUa1iHQtNPgqewbNYGw==}
-
   '@apify/timeout@1.0.1':
     resolution: {integrity: sha512-sYAFPS26o4nOJ62J/VKczQOqEIbAxWkYC6qEcIr7zWoYPNkWCeD4tA2+6dwr8RSfDF3HVkhgW+95Vuk+B6lQYQ==}
     engines: {node: '>=22'}
@@ -89,11 +81,12 @@ packages:
   '@apify/tsconfig@0.2.0':
     resolution: {integrity: sha512-0i6rF+hgXw6mQXhENYNTnP+Yo4WY38d698k/pk4rIpdCx/sSuEprR2N5WdtMaN628vCB+aZjff0jPN2EnQYtjQ==}
 
-  '@apify/utilities@2.35.11':
-    resolution: {integrity: sha512-od9Axa/+OSZB5JO8aljAnN7lS8vDb5KqUEAkUiZZh95K5xIrC0GzN45DNcK8oItnJ3QT/oqtHdaa22TipinDvQ==}
-
   '@apify/utilities@3.0.1':
     resolution: {integrity: sha512-Py701iCY26eSLvdG45T9c9uJS2+xqI4j4rHwGqG84RUOmPD8T6Zua5MflSoWwZ+GM/+ABIJtsza/gqVvyJeESg==}
+    engines: {node: '>=22'}
+
+  '@apify/validations@1.1.0':
+    resolution: {integrity: sha512-1rXw3YOl1rGYRJurac9zLx0NrlrRktewxjVsTL3HxcaZTSJb4e2VTi1LA8QxonCFp1O323sCkNu6CbBisRfdeg==}
     engines: {node: '>=22'}
 
   '@asamuzakjp/css-color@3.2.0':
@@ -102,65 +95,92 @@ packages:
   '@borewit/text-codec@0.2.2':
     resolution: {integrity: sha512-DDaRehssg1aNrH4+2hnj1B7vnUGEjU6OIlyRdkMd0aUdIUvKXrJfXsy8LVtXAy7DRvYVluWbMspsRhz2lcW0mQ==}
 
-  '@crawlee/basic@4.0.0-rc.0':
-    resolution: {integrity: sha512-d9cWaJikKEl761udKWxsl7MkVEeFSLESWvggaZvHqNqSmMxyRHtim/4GzJqKJMteGesYv1DLw+jpIfy88xlyKg==}
+  '@crawlee/basic@4.0.0-beta.169':
+    resolution: {integrity: sha512-QAJvDNKNL1pNdpsUAfxKcZdql91ffqkZn4yJ1vHU9r292bNv2VtCentsb7PmaReCMbZqkdzjU3+U18k4GJt94w==}
     engines: {node: '>=22.0.0'}
 
-  '@crawlee/core@4.0.0-rc.0':
-    resolution: {integrity: sha512-ROhvEwmNKXm/s9RCj1+szH+JTeWvrl9J4FKYEBEJ9KmUpW5CkmR9CwJGAm4RH06lUxWo7KFj+dyN4y0G+K+trA==}
+  '@crawlee/core@4.0.0-beta.169':
+    resolution: {integrity: sha512-zXbBxw17vSHtvKRfelRkAUB8gj8MylZYiwxBLug5I4kpSHvTFeSv5VsM7MuP1csh3Oss3aYubG8bpfaoEB175A==}
     engines: {node: '>=22.0.0'}
 
-  '@crawlee/fs-storage-native-darwin-arm64@0.1.5-beta.18':
-    resolution: {integrity: sha512-fYZbU61GoMw+3q1JXRvARa8f/A8qZo0BxBpGogzq8duhiOChs4v+uHjffuZjL4E6goFR5qjX2kwOAJzoEp2kZQ==}
+  '@crawlee/fs-storage-native-darwin-arm64@0.2.1-beta.1':
+    resolution: {integrity: sha512-t9Ufczg6ODuYIMEaWXPp/wJofdoujmqqjBpF8dVsW4ckiVZnw2V4iJhKHcUp66ONHn56dfws2qd7terQJm10Yw==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [darwin]
 
-  '@crawlee/fs-storage-native-darwin-x64@0.1.5-beta.18':
-    resolution: {integrity: sha512-Wb/d6PLor34790ixEFsRADvTUXKzR846/1E2LUaDTLA3KQ5QUCwjQhs7VpfrgY9AzzgM/s8G+3TO2UI6L3eYkw==}
+  '@crawlee/fs-storage-native-darwin-x64@0.2.1-beta.1':
+    resolution: {integrity: sha512-oADiZ9ir+1NKVUrAghHXLhnOlxDAfF1FAoxyunNUqbcTZov52NZTM5b4UUm7Gl4af4vgyva5F6io/NVJWw+YZw==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [darwin]
 
-  '@crawlee/fs-storage-native-linux-x64-gnu@0.1.5-beta.18':
-    resolution: {integrity: sha512-J8qfCkj3i6ic87fiD4f05WSXLXaAFLZlboXeeH9nDhJv/6RLxjiwTqec/Ig9H3yon+v4VQUbSHIh3Mm6B0g3XQ==}
+  '@crawlee/fs-storage-native-linux-arm64-gnu@0.2.1-beta.1':
+    resolution: {integrity: sha512-qpZEZkL3q6KTdiFICc+ukWgh8N11Mb8liLoA8eYa+oHHLssH/i0YEiBftXLa5hHBeCcxC5JGgExVrbc0A/T70Q==}
+    engines: {node: '>= 20'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@crawlee/fs-storage-native-linux-arm64-musl@0.2.1-beta.1':
+    resolution: {integrity: sha512-jv2f5Y7piuhrIau6GXM1NgtpjonSpmG+djh9YeqkysE3chAam1UbABBHqw6xqoUahHSphi/NrRsvwncbcxmmkg==}
+    engines: {node: '>= 20'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@crawlee/fs-storage-native-linux-x64-gnu@0.2.1-beta.1':
+    resolution: {integrity: sha512-dFJjBOi33iKuELKXBELKBf3tDsSlK3/2mRnLRaMNrdep1FSGi9LNeXaabBvGyzMlQQMibMIb0SZ45BKY5iogtw==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@crawlee/fs-storage-native-win32-x64-msvc@0.1.5-beta.18':
-    resolution: {integrity: sha512-76uxjzcsD2E+mWqZ+HENpcSpJJAZVdWf3osKR3pA3wld+yzR9o0cckRysu4QTDhUeNtzL1KIq2NzOF1GPNLqiw==}
+  '@crawlee/fs-storage-native-linux-x64-musl@0.2.1-beta.1':
+    resolution: {integrity: sha512-2Utv3UZzmuCHosuOrWuFcIe1fZFHXRfl6Tg/8B9jFgDoP2p1x1fz1iKV1z7vsPrpCvjhwKtlADCLfLrqSvN7uw==}
+    engines: {node: '>= 20'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@crawlee/fs-storage-native-win32-arm64-msvc@0.2.1-beta.1':
+    resolution: {integrity: sha512-OVC7FSl0G2MulLNtXW+tbeIoOF92MAkYN4qMdM0CgUPSBW6GtQOkWGyyl5IbQ8iBVJh5zVOh6acbOIJeFcLA3w==}
+    engines: {node: '>= 20'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@crawlee/fs-storage-native-win32-x64-msvc@0.2.1-beta.1':
+    resolution: {integrity: sha512-cRyrdy00YaHbT0H1JR7PsE7VJTSrVuXfJmyVV+d7V9LovE+2bnubqCkl2VxoaCgVJH5QVclqRttJJxTnfGVMSQ==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [win32]
 
-  '@crawlee/fs-storage-native@0.1.5-beta.18':
-    resolution: {integrity: sha512-G5+Alb5GDAZomtu+0mB8oeYA0BCMqOQIqNoTPtZxh2wLcb17CpMfJJvq6D/nT8vANAaBkrMR49bbrodtROV2ug==}
+  '@crawlee/fs-storage-native@0.2.1-beta.1':
+    resolution: {integrity: sha512-RIpGFLsXwILdY6M4NQz3DRd8fhKwE3HL6s655Fz/WXzoHg89PMGGsteMdnKEyp33sp2dO4jchzm5TN8RLgKLdA==}
     engines: {node: '>= 20'}
 
-  '@crawlee/fs-storage@4.0.0-rc.0':
-    resolution: {integrity: sha512-RjKS3UV+aorrfITiM5eimK8DzxanTmNHjiKLcTpd9LjK9frM2W2oorov/C9Vby4cZVRcl2tRkdpSf6HucRNrTw==}
+  '@crawlee/fs-storage@4.0.0-beta.169':
+    resolution: {integrity: sha512-CitGPq4BrmwsVKEMjMQyqjXlgwVRxILo1ElgMY4soyQdIiLOfhQ6QYx81BNL5BlPvAflb2DbC+pCpvoUxvLtBA==}
     engines: {node: '>=22.0.0'}
 
-  '@crawlee/http-client@4.0.0-rc.0':
-    resolution: {integrity: sha512-3Ylm9E0R+RZOJSrTvGE+8qw09JyDyp4tteFfultEWqTDCdpOsb4b4M2Ka98mR35Mp9g0l0RBOUoLcL/DkVN/eA==}
+  '@crawlee/http-client@4.0.0-beta.169':
+    resolution: {integrity: sha512-bkSdbtkVhzHfGdczbYdKbjPSzr9ruShdfA4jewwN8I5zAKfQN9MYgwS06PgTB1dY+3Y7nf3VsL9j1vZvLfe1XA==}
     engines: {node: '>=22.0.0'}
 
-  '@crawlee/http@4.0.0-rc.0':
-    resolution: {integrity: sha512-ly0R/qZhgQgZUm4+PZOHzOZj9jjcOFRaEu8tYjqpz//v5gDKXQ6Ctod5wmteI0ia/EM0Jo8zIhpoWTl/2tKMxw==}
+  '@crawlee/http@4.0.0-beta.169':
+    resolution: {integrity: sha512-L2CQzSOCkUXrDzz7QN64pVH8SkQ+OVLjlg/xVvmVKcQykK4UKCcb0iQenK03TAGyt1+/QLINIDjVBSu77HXDeA==}
     engines: {node: '>=22.0.0'}
 
-  '@crawlee/impit-client@4.0.0-rc.0':
-    resolution: {integrity: sha512-v+4FrA9h3jliT/0E43i/t5+YbruvIPpToxIWZvQR0oBcl36bbD10jeKSxRhke51DGkLNw/mugXBPsFqnxgGpoA==}
+  '@crawlee/impit-client@4.0.0-beta.169':
+    resolution: {integrity: sha512-2OJIZSChO1B73ORTMGq9b9EEY+1fGV+tWB1c0SnUjlWJH+pTtL45U93+CrR3bMiOuvZQtWsO6M9pICZTVDS2Xw==}
     engines: {node: '>=22.0.0'}
 
-  '@crawlee/types@4.0.0-rc.0':
-    resolution: {integrity: sha512-mlx7w5l9bbOYPb5bBsJVu4n4Uzdn8XIorby2aScBNMQUyUPC3qQmHu5Nt5DS0p6YvLdH2ijD/y2UASIloY7snQ==}
+  '@crawlee/types@4.0.0-beta.169':
+    resolution: {integrity: sha512-eOhX/mbB/+fSPwgPwP7jIt5wrXGcb3zy3V/nDH+vvUEndOC+PnRvqL0cbGBwlhMMDZEz9QdVZW3vhwq1H4iR+A==}
     engines: {node: '>=22.0.0'}
 
-  '@crawlee/utils@4.0.0-rc.0':
-    resolution: {integrity: sha512-ArbTAZOAq2JrnbozAkw6tGa6JYn0XkrOm8tl6fdLpFvr8m+hzMwrKedBSR96a+pqRTjyXvvQE6M5HXdYxph4sA==}
+  '@crawlee/utils@4.0.0-beta.169':
+    resolution: {integrity: sha512-Xmn0wL+ZmQE7Jl4i3q7CxJB1i9eiLl6echv/V0dAGT9iPaJVKojER2BhHM1FjNoi2wHxnaXcJ/DjBHQU7hLAuw==}
     engines: {node: '>=22.0.0'}
 
   '@csstools/color-helpers@5.1.0':
@@ -749,16 +769,9 @@ packages:
 
 snapshots:
 
-  '@apify/consts@2.58.1': {}
-
   '@apify/consts@3.0.1': {}
 
-  '@apify/datastructures@2.0.6': {}
-
-  '@apify/log@2.5.54':
-    dependencies:
-      '@apify/consts': 2.58.1
-      ansi-colors: 4.1.3
+  '@apify/datastructures@3.0.1': {}
 
   '@apify/log@3.0.1':
     dependencies:
@@ -769,21 +782,18 @@ snapshots:
     dependencies:
       event-stream: 3.3.4
 
-  '@apify/timeout@0.4.14': {}
-
   '@apify/timeout@1.0.1': {}
 
   '@apify/tsconfig@0.2.0': {}
-
-  '@apify/utilities@2.35.11':
-    dependencies:
-      '@apify/consts': 2.58.1
-      '@apify/log': 2.5.54
 
   '@apify/utilities@3.0.1':
     dependencies:
       '@apify/consts': 3.0.1
       '@apify/log': 3.0.1
+
+  '@apify/validations@1.1.0':
+    dependencies:
+      zod: 4.5.4
 
   '@asamuzakjp/css-color@3.2.0':
     dependencies:
@@ -795,36 +805,36 @@ snapshots:
 
   '@borewit/text-codec@0.2.2': {}
 
-  '@crawlee/basic@4.0.0-rc.0':
+  '@crawlee/basic@4.0.0-beta.169':
     dependencies:
-      '@apify/datastructures': 2.0.6
-      '@apify/timeout': 0.4.14
-      '@apify/utilities': 2.35.11
-      '@crawlee/core': 4.0.0-rc.0
-      '@crawlee/http-client': 4.0.0-rc.0
-      '@crawlee/types': 4.0.0-rc.0
-      '@crawlee/utils': 4.0.0-rc.0
+      '@apify/datastructures': 3.0.1
+      '@apify/timeout': 1.0.1
+      '@apify/utilities': 3.0.1
+      '@crawlee/core': 4.0.0-beta.169
+      '@crawlee/http-client': 4.0.0-beta.169
+      '@crawlee/types': 4.0.0-beta.169
+      '@crawlee/utils': 4.0.0-beta.169
       csv-stringify: 6.8.3
       tldts: 7.4.12
       tslib: 2.8.1
       type-fest: 4.41.0
       zod: 4.5.4
     optionalDependencies:
-      '@crawlee/impit-client': 4.0.0-rc.0
+      '@crawlee/impit-client': 4.0.0-beta.169
     transitivePeerDependencies:
       - supports-color
 
-  '@crawlee/core@4.0.0-rc.0':
+  '@crawlee/core@4.0.0-beta.169':
     dependencies:
-      '@apify/consts': 2.58.1
-      '@apify/datastructures': 2.0.6
-      '@apify/log': 2.5.54
-      '@apify/timeout': 0.4.14
-      '@apify/utilities': 2.35.11
-      '@crawlee/fs-storage': 4.0.0-rc.0
-      '@crawlee/http-client': 4.0.0-rc.0
-      '@crawlee/types': 4.0.0-rc.0
-      '@crawlee/utils': 4.0.0-rc.0
+      '@apify/consts': 3.0.1
+      '@apify/datastructures': 3.0.1
+      '@apify/log': 3.0.1
+      '@apify/timeout': 1.0.1
+      '@apify/utilities': 3.0.1
+      '@crawlee/fs-storage': 4.0.0-beta.169
+      '@crawlee/http-client': 4.0.0-beta.169
+      '@crawlee/types': 4.0.0-beta.169
+      '@crawlee/utils': 4.0.0-beta.169
       '@sapphire/async-queue': 1.5.5
       '@standard-schema/spec': 1.1.0
       '@vladfrangu/async_event_emitter': 2.4.7
@@ -842,48 +852,64 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@crawlee/fs-storage-native-darwin-arm64@0.1.5-beta.18':
+  '@crawlee/fs-storage-native-darwin-arm64@0.2.1-beta.1':
     optional: true
 
-  '@crawlee/fs-storage-native-darwin-x64@0.1.5-beta.18':
+  '@crawlee/fs-storage-native-darwin-x64@0.2.1-beta.1':
     optional: true
 
-  '@crawlee/fs-storage-native-linux-x64-gnu@0.1.5-beta.18':
+  '@crawlee/fs-storage-native-linux-arm64-gnu@0.2.1-beta.1':
     optional: true
 
-  '@crawlee/fs-storage-native-win32-x64-msvc@0.1.5-beta.18':
+  '@crawlee/fs-storage-native-linux-arm64-musl@0.2.1-beta.1':
     optional: true
 
-  '@crawlee/fs-storage-native@0.1.5-beta.18':
+  '@crawlee/fs-storage-native-linux-x64-gnu@0.2.1-beta.1':
+    optional: true
+
+  '@crawlee/fs-storage-native-linux-x64-musl@0.2.1-beta.1':
+    optional: true
+
+  '@crawlee/fs-storage-native-win32-arm64-msvc@0.2.1-beta.1':
+    optional: true
+
+  '@crawlee/fs-storage-native-win32-x64-msvc@0.2.1-beta.1':
+    optional: true
+
+  '@crawlee/fs-storage-native@0.2.1-beta.1':
     optionalDependencies:
-      '@crawlee/fs-storage-native-darwin-arm64': 0.1.5-beta.18
-      '@crawlee/fs-storage-native-darwin-x64': 0.1.5-beta.18
-      '@crawlee/fs-storage-native-linux-x64-gnu': 0.1.5-beta.18
-      '@crawlee/fs-storage-native-win32-x64-msvc': 0.1.5-beta.18
+      '@crawlee/fs-storage-native-darwin-arm64': 0.2.1-beta.1
+      '@crawlee/fs-storage-native-darwin-x64': 0.2.1-beta.1
+      '@crawlee/fs-storage-native-linux-arm64-gnu': 0.2.1-beta.1
+      '@crawlee/fs-storage-native-linux-arm64-musl': 0.2.1-beta.1
+      '@crawlee/fs-storage-native-linux-x64-gnu': 0.2.1-beta.1
+      '@crawlee/fs-storage-native-linux-x64-musl': 0.2.1-beta.1
+      '@crawlee/fs-storage-native-win32-arm64-msvc': 0.2.1-beta.1
+      '@crawlee/fs-storage-native-win32-x64-msvc': 0.2.1-beta.1
 
-  '@crawlee/fs-storage@4.0.0-rc.0':
+  '@crawlee/fs-storage@4.0.0-beta.169':
     dependencies:
-      '@crawlee/fs-storage-native': 0.1.5-beta.18
-      '@crawlee/types': 4.0.0-rc.0
-      '@crawlee/utils': 4.0.0-rc.0
+      '@crawlee/fs-storage-native': 0.2.1-beta.1
+      '@crawlee/types': 4.0.0-beta.169
+      '@crawlee/utils': 4.0.0-beta.169
       zod: 4.5.4
     transitivePeerDependencies:
       - supports-color
 
-  '@crawlee/http-client@4.0.0-rc.0':
+  '@crawlee/http-client@4.0.0-beta.169':
     dependencies:
-      '@crawlee/types': 4.0.0-rc.0
+      '@crawlee/types': 4.0.0-beta.169
       tough-cookie: 6.0.2
 
-  '@crawlee/http@4.0.0-rc.0':
+  '@crawlee/http@4.0.0-beta.169':
     dependencies:
-      '@apify/timeout': 0.4.14
-      '@apify/utilities': 2.35.11
-      '@crawlee/basic': 4.0.0-rc.0
-      '@crawlee/core': 4.0.0-rc.0
-      '@crawlee/http-client': 4.0.0-rc.0
-      '@crawlee/types': 4.0.0-rc.0
-      '@crawlee/utils': 4.0.0-rc.0
+      '@apify/timeout': 1.0.1
+      '@apify/utilities': 3.0.1
+      '@crawlee/basic': 4.0.0-beta.169
+      '@crawlee/core': 4.0.0-beta.169
+      '@crawlee/http-client': 4.0.0-beta.169
+      '@crawlee/types': 4.0.0-beta.169
+      '@crawlee/utils': 4.0.0-beta.169
       '@types/content-type': 1.1.9
       cheerio: 1.2.0
       content-type: 1.0.5
@@ -895,24 +921,25 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@crawlee/impit-client@4.0.0-rc.0':
+  '@crawlee/impit-client@4.0.0-beta.169':
     dependencies:
-      '@apify/datastructures': 2.0.6
-      '@crawlee/http-client': 4.0.0-rc.0
-      '@crawlee/types': 4.0.0-rc.0
+      '@apify/datastructures': 3.0.1
+      '@crawlee/http-client': 4.0.0-beta.169
+      '@crawlee/types': 4.0.0-beta.169
       impit: 0.14.5
       tough-cookie: 6.0.2
     optional: true
 
-  '@crawlee/types@4.0.0-rc.0':
+  '@crawlee/types@4.0.0-beta.169':
     dependencies:
       tslib: 2.8.1
 
-  '@crawlee/utils@4.0.0-rc.0':
+  '@crawlee/utils@4.0.0-beta.169':
     dependencies:
       '@apify/ps-tree': 1.2.0
-      '@crawlee/http-client': 4.0.0-rc.0
-      '@crawlee/types': 4.0.0-rc.0
+      '@apify/validations': 1.1.0
+      '@crawlee/http-client': 4.0.0-beta.169
+      '@crawlee/types': 4.0.0-beta.169
       '@types/sax': 1.2.7
       cheerio: 1.2.0
       domhandler: 5.0.3
