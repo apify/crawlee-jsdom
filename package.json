@@ -52,9 +52,9 @@
     "dependencies": {
         "@apify/timeout": "^1.0.1",
         "@apify/utilities": "^3.0.1",
-        "@crawlee/http-client": "^4.0.0-rc.0",
-        "@crawlee/types": "^4.0.0-rc.0",
-        "@crawlee/utils": "^4.0.0-rc.0",
+        "@crawlee/http-client": "4.0.0-beta.169",
+        "@crawlee/types": "4.0.0-beta.169",
+        "@crawlee/utils": "4.0.0-beta.169",
         "@types/jsdom": "^21.1.7",
         "cheerio": "^1.0.0",
         "jsdom": "^26.1.0",
@@ -62,7 +62,7 @@
         "zod": "^4.5.4"
     },
     "peerDependencies": {
-        "@crawlee/http": "^4.0.0-rc.0"
+        "@crawlee/http": "4.0.0-beta.169"
     },
     "devDependencies": {
         "@apify/tsconfig": "^0.2.0",
