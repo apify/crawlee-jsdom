@@ -96,11 +96,11 @@ export function jsdomParser(
                                     },
                                     false,
                                 );
-                            }).catch();
+                            });
                         },
                         10_000,
                         'Window.load event not fired after 10 seconds.',
-                    ).catch();
+                    );
                 } catch (e) {
                     log?.().debug((e as Error).message);
                 }
