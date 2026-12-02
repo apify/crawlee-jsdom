@@ -4,7 +4,6 @@ import type {
     ErrorHandler,
     GetUserDataFromRequest,
     HttpCrawlerOptions,
-    InternalHttpHook,
     RequestHandler,
     RouterHandler,
     RouterRoutes,
@@ -33,12 +32,15 @@ export interface JSDOMCrawlerOptions<
     JSONData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
     Routes extends Record<keyof Routes, Dictionary> = Record<string, UserData>,
     StatisticStateExtension extends object = {},
-> extends HttpCrawlerOptions<
-    JSDOMCrawlingContext<UserData, JSONData>,
-    ContextExtension,
-    ExtendedContext,
-    Routes,
-    StatisticStateExtension
+> extends Omit<
+    HttpCrawlerOptions<
+        JSDOMCrawlingContext<UserData, JSONData>,
+        ContextExtension,
+        ExtendedContext,
+        Routes,
+        StatisticStateExtension
+    >,
+    'contextPipelineBuilder'
 > {
     /**
      * Download and run scripts.
@@ -50,15 +52,10 @@ export interface JSDOMCrawlerOptions<
     hideInternalConsole?: boolean;
 }
 
-export type JSDOMHook<
-    UserData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
-    JSONData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
-> = InternalHttpHook<JSDOMCrawlingContext<UserData, JSONData>>;
-
 export interface JSDOMCrawlingContext<
     UserData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
     JSONData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
-> extends DOMCrawlingContext<JSDOMParseResult, UserData, JSONData> {}
+> extends DOMCrawlingContext<JSDOMParseResult, NodeListOf<Element>, Element, UserData, JSONData> {}
 
 export type JSDOMRequestHandler<
     UserData extends Dictionary = any, // with default to Dictionary we cant use a typed router in untyped crawler
@@ -148,7 +145,15 @@ export class JSDOMCrawler<
         GetUserDataFromRequest<JSDOMCrawlingContext['request']>
     >,
     StatisticStateExtension extends object = {},
-> extends DOMCrawler<JSDOMParseResult, ContextExtension, ExtendedContext, Routes, StatisticStateExtension> {
+> extends DOMCrawler<
+    JSDOMParseResult,
+    NodeListOf<Element>,
+    Element,
+    ContextExtension,
+    ExtendedContext,
+    Routes,
+    StatisticStateExtension
+> {
     /**
      * @internal
      */
@@ -170,13 +175,11 @@ export class JSDOMCrawler<
         const {
             runScripts = false,
             hideInternalConsole = false,
-            contextPipelineBuilder,
             ...httpOptions
         } = parseArgument(options, JSDOMCrawler.optionsSchema, 'JSDOMCrawlerOptions');
 
         super({
             ...httpOptions,
-            contextPipelineBuilder,
             parser: jsdomParser({
                 runScripts,
                 virtualConsole: () => this.getVirtualConsole(),

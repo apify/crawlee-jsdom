@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
     build:
-        name: Build & typecheck
+        name: Build, typecheck, test & lint
         runs-on: ubuntu-22.04
         strategy:
             fail-fast: false
@@ -33,3 +33,15 @@ jobs:
 
             -   name: Build
                 run: pnpm build
+
+            -   name: Typecheck
+                run: pnpm typecheck
+
+            -   name: Test
+                run: pnpm test
+
+            -   name: Lint
+                run: pnpm lint
+
+            -   name: Format check
+                run: pnpm format:check

@@ -42,7 +42,9 @@ export interface JsdomParserOptions {
  * A {@apilink DOMParser} backed by [jsdom](https://www.npmjs.com/package/jsdom). Pass it to a
  * {@apilink DOMCrawler} to get the crawling context {@apilink JSDOMCrawler} provides.
  */
-export function jsdomParser(options: JsdomParserOptions = {}): DOMParser<JSDOMParseResult> {
+export function jsdomParser(
+    options: JsdomParserOptions = {},
+): DOMParser<JSDOMParseResult, NodeListOf<Element>, Element> {
     const { runScripts = false, virtualConsole, log } = options;
 
     return {
@@ -94,11 +96,11 @@ export function jsdomParser(options: JsdomParserOptions = {}): DOMParser<JSDOMPa
                                     },
                                     false,
                                 );
-                            }).catch();
+                            });
                         },
                         10_000,
                         'Window.load event not fired after 10 seconds.',
-                    ).catch();
+                    );
                 } catch (e) {
                     log?.().debug((e as Error).message);
                 }
@@ -115,7 +117,8 @@ export function jsdomParser(options: JsdomParserOptions = {}): DOMParser<JSDOMPa
             };
         },
         extractLinks: ({ window }, selector, baseUrl) => extractUrlsFromWindow(window, selector, baseUrl),
-        select: ({ document }, selector) => document.querySelectorAll(selector),
+        querySelectorAll: ({ document }, selector) => document.querySelectorAll(selector),
+        querySelectorOne: ({ document }, selector) => document.querySelector(selector) ?? undefined,
         cleanup: ({ window }) => window.close(),
     };
 }
