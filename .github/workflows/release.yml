@@ -1,44 +1,95 @@
-name: Publish to NPM
+name: Release
 
 on:
-    release:
-        types: [published]
     workflow_dispatch:
         inputs:
-            dist-tag:
-                description: NPM dist-tag to publish under
+            release_type:
+                description: The version to bump (for custom, fill in the custom version)
+                required: true
+                default: auto
+                type: choice
+                options:
+                    - auto
+                    - patch
+                    - minor
+                    - major
+                    - custom
+            custom_version:
+                description: The version to release (only for the custom release type)
                 required: false
                 type: string
-                default: latest
+                default: ''
 
 concurrency:
-    group: publish-to-npm
+    group: release
     cancel-in-progress: false
 
-permissions:
-    id-token: write # Required for OIDC / npm provenance
-    contents: read
-
 jobs:
-    publish:
-        name: Publish to NPM
-        runs-on: ubuntu-22.04
+    release_metadata:
+        name: Prepare release metadata
+        runs-on: ubuntu-24.04
+        outputs:
+            version_number: ${{ steps.release_metadata.outputs.version_number }}
+            tag_name: ${{ steps.release_metadata.outputs.tag_name }}
+            changelog: ${{ steps.release_metadata.outputs.changelog }}
+            release_notes: ${{ steps.release_metadata.outputs.release_notes }}
+        steps:
+            -   uses: apify/actions/git-cliff-release@v1.10.0
+                id: release_metadata
+                with:
+                    release_type: ${{ inputs.release_type }}
+                    custom_version: ${{ inputs.custom_version }}
+                    existing_changelog_path: CHANGELOG.md
+
+    release:
+        name: Release ${{ needs.release_metadata.outputs.version_number }}
+        needs: [release_metadata]
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: write # Changelog commit, tag and GitHub release
+            id-token: write # npm trusted publishing and provenance
         steps:
             -   name: Checkout repository
                 uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
-                    ref: ${{ github.event.release.tag_name || github.ref }}
+                    fetch-depth: 0
 
             -   name: Use Node.js 24
                 uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
                 with:
                     node-version: 24
                     package-manager-cache: false
+                    registry-url: https://registry.npmjs.org
 
-            -   uses: apify/actions/pnpm-install@v1.6.2
+            -   uses: apify/actions/pnpm-install@v1.10.0
 
-            -   name: Build
-                run: pnpm build
+            -   name: Build, typecheck, test & lint
+                run: pnpm build && pnpm typecheck && pnpm test && pnpm lint && pnpm format:check
 
-            -   name: Publish to NPM
-                run: npm publish --access public --provenance --tag ${{ inputs.dist-tag || 'latest' }}
+            -   name: Set the version and changelog
+                env:
+                    VERSION: ${{ needs.release_metadata.outputs.version_number }}
+                    CHANGELOG: ${{ needs.release_metadata.outputs.changelog }}
+                run: |
+                    pnpm version --no-git-tag-version --no-git-checks --allow-same-version "$VERSION"
+                    printf '%s\n' "$CHANGELOG" > CHANGELOG.md
+
+            -   name: Commit the version and changelog
+                id: commit
+                uses: apify/actions/signed-commit@v1.10.0
+                with:
+                    message: 'chore(release): ${{ needs.release_metadata.outputs.version_number }} [skip ci]'
+                    add: package.json CHANGELOG.md
+                    github-token: ${{ github.token }}
+
+            -   name: Publish to npm
+                run: pnpm publish --tag latest --no-git-checks
+
+            -   name: Create the GitHub release
+                env:
+                    GH_TOKEN: ${{ github.token }}
+                    TAG: ${{ needs.release_metadata.outputs.tag_name }}
+                    VERSION: ${{ needs.release_metadata.outputs.version_number }}
+                    NOTES: ${{ needs.release_metadata.outputs.release_notes }}
+                    SHA: ${{ steps.commit.outputs.commit_long_sha }}
+                run: gh release create "$TAG" --target "$SHA" --title "$VERSION" --notes "$NOTES"
