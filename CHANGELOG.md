@@ -1,3 +1,21 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+<!-- git-cliff-unreleased-start -->
+
+<!-- git-cliff-unreleased-end -->
+
+## [4.0.0](https://github.com/apify/crawlee-jsdom/releases/tag/v4.0.0) (2026-12-03)
+
+### 🚀 Features
+
+- Extract @crawlee/jsdom into its own repository ([0feb76f](https://github.com/apify/crawlee-jsdom/commit/0feb76f41aed30da9939dc51a0f04acd4838e295)) by [@barjin](https://github.com/barjin)
+
+### 🐛 Bug Fixes
+
+- Pin @crawlee/http to a version that actually exports DOMCrawler ([#1](https://github.com/apify/crawlee-jsdom/pull/1)) ([edf52c5](https://github.com/apify/crawlee-jsdom/commit/edf52c577def8601a14e0515beb185b4ddc6aff4)) by [@barjin](https://github.com/barjin)
+
 # Change Log
 
 All notable changes to this project will be documented in this file.
