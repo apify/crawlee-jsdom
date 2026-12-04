@@ -212,7 +212,7 @@ export class JSDOMCrawler<
         this.#virtualConsole = new VirtualConsole();
 
         if (!this.#hideInternalConsole) {
-            this.#virtualConsole.sendTo(console, { omitJSDOMErrors: true });
+            this.#virtualConsole.forwardTo(console, { jsdomErrors: 'none' });
         }
 
         this.#virtualConsole.on('jsdomError', this.jsdomErrorHandler);
