@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 <!-- git-cliff-unreleased-end -->
 
+## [4.1.0](https://github.com/apify/crawlee-jsdom/releases/tag/v4.1.0) (2026-12-04)
+
+### 🚀 Features
+
+- Update jsdom to v31 ([#11](https://github.com/apify/crawlee-jsdom/pull/11)) ([ac03dbd](https://github.com/apify/crawlee-jsdom/commit/ac03dbd5e1505d02a2a68813e45a919ab16f63da)) by [@B4nan](https://github.com/B4nan)
+
 ## [4.0.0](https://github.com/apify/crawlee-jsdom/releases/tag/v4.0.0) (2026-12-03)
 
 ### 🚀 Features
