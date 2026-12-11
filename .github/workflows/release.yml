@@ -53,12 +53,11 @@ jobs:
             deployment: false
         permissions:
             contents: write # Changelog commit, tag and GitHub release
-            id-token: write # npm trusted publishing and provenance
+            id-token: write # npm trusted publishing and provenance, and the app token
         steps:
             -   name: Checkout repository
                 uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                 with:
-                    token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
                     fetch-depth: 0
 
             -   name: Use Node.js 26
@@ -81,13 +80,21 @@ jobs:
                     pnpm version --no-git-tag-version --no-git-checks --allow-same-version "$VERSION"
                     printf '%s\n' "$CHANGELOG" > CHANGELOG.md
 
+            -   name: Get Open Source Release Bot token
+                id: app-token
+                uses: apify/actions/get-github-app-token@fdcde7e606040a4668377b94402d43f37acd5b19 # v1.15.0
+                with:
+                    app: apify-open-source-release-bot
+                    permissions: |
+                        contents: write
+
             -   name: Commit the version and changelog
                 id: commit
                 uses: apify/actions/signed-commit@v1.10.0
                 with:
                     message: 'chore(release): ${{ needs.release_metadata.outputs.version_number }} [skip ci]'
                     add: package.json CHANGELOG.md
-                    github-token: ${{ secrets.APIFY_SERVICE_ACCOUNT_GITHUB_TOKEN }}
+                    github-token: ${{ steps.app-token.outputs.token }}
 
             -   name: Publish to npm
                 run: pnpm publish --tag latest --no-git-checks
