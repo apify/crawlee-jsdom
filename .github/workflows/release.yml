@@ -30,7 +30,7 @@ permissions:
 jobs:
     release_metadata:
         name: Prepare release metadata
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-26.04
         outputs:
             version_number: ${{ steps.release_metadata.outputs.version_number }}
             tag_name: ${{ steps.release_metadata.outputs.tag_name }}
@@ -47,7 +47,7 @@ jobs:
     release:
         name: Release ${{ needs.release_metadata.outputs.version_number }}
         needs: [release_metadata]
-        runs-on: ubuntu-24.04
+        runs-on: ubuntu-26.04
         environment:
             name: npm
             deployment: false
