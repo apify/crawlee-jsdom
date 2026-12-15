@@ -37,7 +37,7 @@ jobs:
             changelog: ${{ steps.release_metadata.outputs.changelog }}
             release_notes: ${{ steps.release_metadata.outputs.release_notes }}
         steps:
-            -   uses: apify/actions/git-cliff-release@v1.16.0
+            -   uses: apify/actions/git-cliff-release@v1.17.0
                 id: release_metadata
                 with:
                     release_type: ${{ inputs.release_type }}
@@ -67,7 +67,7 @@ jobs:
                     package-manager-cache: false
                     registry-url: https://registry.npmjs.org
 
-            -   uses: apify/actions/pnpm-install@v1.16.0
+            -   uses: apify/actions/pnpm-install@v1.17.0
 
             -   name: Build, typecheck, test & lint
                 run: pnpm build && pnpm typecheck && pnpm test && pnpm lint && pnpm format:check
@@ -82,7 +82,7 @@ jobs:
 
             -   name: Get Open Source Release Bot token
                 id: app-token
-                uses: apify/actions/get-github-app-token@f1950c7581982e56692bebfcea6fe98159a2ff9c # v1.16.0
+                uses: apify/actions/get-github-app-token@0059be7a60b9e5ca3d2745e7cb21edfc030d7f3b # v1.17.0
                 with:
                     app: apify-open-source-release-bot
                     permissions: |
@@ -90,7 +90,7 @@ jobs:
 
             -   name: Commit the version and changelog
                 id: commit
-                uses: apify/actions/signed-commit@v1.16.0
+                uses: apify/actions/signed-commit@v1.17.0
                 with:
                     message: 'chore(release): ${{ needs.release_metadata.outputs.version_number }} [skip ci]'
                     add: package.json CHANGELOG.md
